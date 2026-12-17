@@ -1,0 +1,22 @@
+CÀI TIỆN ÍCH KHOA MẮT BẰNG TỆP .CRX
+Mã tiện ích (ID): knhojmnnlppecodpanhaenpifjeegmei
+
+CÁCH 1 – Kéo thả tệp .crx (thử trước)
+1. Mở chrome://extensions (Chrome) hoặc edge://extensions (Edge).
+2. Bật "Chế độ dành cho nhà phát triển".
+3. Kéo tệp KhoaMat_Extension.crx thả vào trang đó → bấm "Thêm tiện ích".
+   Nếu trình duyệt báo không cho cài hoặc tự tắt tiện ích ("không có trên Cửa hàng"), làm Cách 2.
+
+CÁCH 2 – Cho phép tiện ích trên máy (cần quyền quản trị Windows)
+1. Bấm đúp tệp Cho_phep_cai_KhoaMat.reg → Có (Yes) → OK.
+2. Đóng hẳn trình duyệt rồi mở lại.
+3. Làm lại Cách 1. Trang chrome://policy (edge://policy) sẽ thấy mục ExtensionInstallAllowlist.
+   Muốn bỏ quyền: chạy Go_bo_quyen_KhoaMat.reg.
+
+CÁCH 3 – Luôn dùng được: cài bản giải nén (KhoaMat_Extension.zip)
+   Giải nén → chrome://extensions → bật chế độ nhà phát triển → "Tải tiện ích đã giải nén".
+   Bản giải nén có cùng ID với bản .crx nên dữ liệu dùng chung khi chuyển cách cài.
+
+LƯU Ý
+- Khóa ký tiện ích do tác giả giữ riêng; các bản cập nhật giữ nguyên ID nên không mất dữ liệu.
+- Gỡ tiện ích sẽ xóa dữ liệu đã lưu – hãy Sao lưu (.json) trước.

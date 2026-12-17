@@ -1,0 +1,33 @@
+TIỆN ÍCH "KHOA MẮT – ICD-10 · KHÁM SỨC KHỎE · QUY TRÌNH"
+Tác giả: Trần Thanh Phúc – Khoa Mắt, TTYT Giồng Riềng
+
+CÀI ĐẶT (Google Chrome hoặc Microsoft Edge)
+1. Giải nén tệp KhoaMat_Extension.zip vào một thư mục cố định, ví dụ:
+   Documents\Ung_dung_Khoa_Mat\KhoaMat_Extension
+   (KHÔNG xóa hoặc di chuyển thư mục này sau khi cài.)
+2. Mở trang quản lý tiện ích:
+   - Chrome: gõ  chrome://extensions  vào thanh địa chỉ
+   - Edge:   gõ  edge://extensions    vào thanh địa chỉ
+3. Bật "Chế độ dành cho nhà phát triển" (Developer mode).
+4. Bấm "Tải tiện ích đã giải nén" (Load unpacked) và chọn thư mục KhoaMat_Extension.
+5. (Nên làm) Bấm biểu tượng mảnh ghép trên thanh công cụ → ghim tiện ích "Khoa Mắt".
+6. Mở hoặc tải lại một trang web bất kỳ: nút logo tròn sẽ hiện ở góc phải dưới.
+
+SỬ DỤNG
+- Bấm logo: mở cửa sổ làm việc. Bấm logo lần nữa (hoặc nút "— Thu nhỏ"): thu nhỏ lại.
+  Thu nhỏ không làm mất nội dung đang nhập.
+- Kéo logo để đổi vị trí; ứng dụng nhớ vị trí cho lần sau.
+- "⤢ Phóng to" (hoặc bấm đúp thanh tiêu đề): cửa sổ lớn gần toàn màn hình.
+- "↗ Mở tab riêng": mở ứng dụng trong một tab (dùng khi cần chọn thư mục dữ liệu).
+- Phím tắt: Alt + K để mở / thu nhỏ.
+- Nút ✕ nhỏ cạnh logo: ẩn logo trên trang hiện tại (tải lại trang sẽ hiện lại).
+- Ở các trang hệ thống (trang mới, chrome://...), bấm biểu tượng tiện ích trên thanh công cụ
+  để mở ứng dụng trong tab riêng.
+
+DỮ LIỆU
+- Quy trình, sổ khám được lưu trong bộ nhớ của tiện ích, dùng chung trên mọi trang web.
+- Gỡ tiện ích sẽ xóa dữ liệu này → nên vào tab "Hướng dẫn & lưu trữ" bấm "Sao lưu (.json)" định kỳ.
+
+CẬP NHẬT PHIÊN BẢN MỚI
+- Chép đè các tệp mới vào thư mục cũ → vào trang tiện ích bấm nút "Tải lại" (↻) trên thẻ Khoa Mắt.
+  Dữ liệu đã lưu được giữ nguyên.

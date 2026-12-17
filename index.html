@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Trần Thanh Phúc"><meta name="description" content="Ứng dụng hỗ trợ bác sĩ Khoa Mắt: tra cứu ICD-10, kiểm tra mã BHYT, khám sức khỏe, quy trình thủ thuật.">
+<title>Ứng dụng hỗ trợ bác sĩ – Khoa Mắt · TTYT Giồng Riềng</title><link rel="icon" href="assets/icon128.png">
+<style>
+:root{--navy:#14325a;--blue:#2364aa;--ink:#172536;--muted:#64748b;--line:#dbe3ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Segoe UI",Arial,sans-serif;color:var(--ink);background:radial-gradient(1000px 500px at 85% -10%,#dfeeff,transparent 60%),#f2f6fb}
+.hero{background:linear-gradient(120deg,#0e2546,#1b5aa6 55%,#0b6f86);color:#fff;padding:34px 18px 70px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#ffffff12;right:-120px;top:-160px}
+.logos{display:flex;justify-content:center;gap:22px;align-items:center}.logos img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 8px #0006)}
+.hero .org{margin:12px 0 0;font-weight:700;font-size:17px}.hero h1{margin:6px 0;font-size:30px;line-height:1.25}.hero p{margin:4px 0;color:#d7e9ff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.chips span{background:#ffffff1f;border:1px solid #ffffff38;border-radius:20px;padding:3px 12px;font-size:13px}
+.wrap{max-width:1080px;margin:-46px auto 30px;padding:0 16px;position:relative;z-index:1}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 22px #102a431a}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:21px;display:flex;align-items:center;gap:10px}.ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#ffe9a8,#ffd1dc)}
+.card p{color:#334155;margin:6px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid #bdc9d8;color:var(--ink);background:#fff;margin:4px 6px 4px 0;cursor:pointer;font-size:15px}
+.btn.primary{background:linear-gradient(135deg,#2a71c0,#1b5296);color:#fff;border-color:#1b5296}.btn.green{background:linear-gradient(135deg,#1f9d6a,#167553);color:#fff;border-color:#167553}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0002}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.feat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.feat b{display:block;color:var(--navy)}.feat span{color:var(--muted);font-size:14px}
+ol{margin:6px 0 0 20px;padding:0}li{margin:4px 0}.kbd{font-family:Consolas,monospace;background:#eef2f7;border:1px solid #d6dee9;border-radius:6px;padding:0 6px;font-size:14px}
+.sec{margin-top:18px}.note{font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s}.toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 12px 30px}footer b{color:var(--navy)}footer a{color:#1769aa;font-weight:700;text-decoration:none;margin:0 8px}
+@media(max-width:800px){.cards,.feat{grid-template-columns:1fr}.hero h1{font-size:23px}.logos img{width:70px;height:70px}}
+</style></head><body>
+<header class="hero"><div class="logos"><img src="assets/logo.png" alt="Logo Trần Thanh Phúc"><img src="assets/logo-khoa-mat.png" alt="Logo Khoa Mắt"></div>
+<p class="org">Trung tâm Y tế Giồng Riềng · 👁️ Khoa Mắt</p><h1>Ứng dụng hỗ trợ bác sĩ chuyên khoa Mắt</h1>
+<p>Tra cứu ICD-10 · Kiểm tra mã BHYT · Khám sức khỏe · Quy trình thủ thuật</p>
+<div class="chips"><span>🔎 12.137 mã ICD-10 · 22 chương</span><span>🛡️ Cảnh báo mã BHYT</span><span>🚗 TT 36/2024/TT-BYT</span><span>👷 TT 25/2026/TT-BYT</span><span>🩺 Quy trình thủ thuật</span></div></header>
+<main class="wrap">
+<div class="cards">
+<section class="card"><h2><span class="ic">🌐</span>Dùng trực tuyến</h2><p>Mở ngay trên trình duyệt máy tính hoặc điện thoại, không cần cài đặt. Sau khi trang tải xong có thể dùng tiếp khi mất mạng.</p>
+<a class="btn primary" href="ung-dung.html">🚀 Mở ứng dụng</a><button class="btn" id="share">🔗 Sao chép liên kết chia sẻ</button>
+<p class="note">Dữ liệu anh/chị nhập (quy trình, sổ khám) chỉ lưu trên trình duyệt của máy đang dùng, không gửi lên Internet.</p></section>
+<section class="card"><h2><span class="ic">🧩</span>Cài tiện ích trình duyệt</h2><p>Logo nổi ở góc phải dưới mọi trang web – bấm để mở cửa sổ làm việc, bấm lần nữa để thu nhỏ. Dùng cho Chrome và Edge.</p>
+<a class="btn green" href="tai-ve/KhoaMat_Extension.zip" download>⬇ Tải tiện ích (.zip)</a><a class="btn" href="tai-ve/KhoaMat_Extension.crx" download>⬇ Bản .crx</a>
+<p class="note">Bản .zip cài được trên mọi máy (xem hướng dẫn bên dưới). Bản .crx có thể bị trình duyệt chặn – xem <a href="tai-ve/HUONG_DAN_CAI_CRX.txt">hướng dẫn .crx</a>.</p></section>
+</div>
+<section class="card sec"><h2><span class="ic">🛠️</span>Hướng dẫn cài tiện ích (.zip)</h2><ol>
+<li>Tải <b>KhoaMat_Extension.zip</b> và giải nén vào một thư mục cố định, ví dụ <span class="kbd">Documents\Ung_dung_Khoa_Mat\KhoaMat_Extension</span> (không xóa thư mục này sau khi cài).</li>
+<li>Gõ <span class="kbd">chrome://extensions</span> (Chrome) hoặc <span class="kbd">edge://extensions</span> (Edge) vào thanh địa chỉ.</li>
+<li>Bật <b>Chế độ dành cho nhà phát triển</b> (Developer mode).</li>
+<li>Bấm <b>Tải tiện ích đã giải nén</b> (Load unpacked) → chọn thư mục vừa giải nén.</li>
+<li>Mở một trang web bất kỳ – logo hiện ở góc phải dưới. Phím tắt <span class="kbd">Alt + K</span> để mở / thu nhỏ.</li></ol>
+<p class="note">Cập nhật phiên bản mới: tải lại tệp .zip, chép đè vào thư mục cũ, rồi bấm nút ↻ Tải lại trên thẻ tiện ích. Dữ liệu đã lưu được giữ nguyên.</p></section>
+<section class="card sec"><h2><span class="ic">📄</span>Tệp mẫu nhập quy trình thủ thuật</h2><p>Dùng để soạn quy trình rồi nhập vào tab "Quy trình thủ thuật".</p>
+<a class="btn" href="tai-ve/Mau_quy_trinh_thu_thuat.docx" download>📄 Mẫu Word</a><a class="btn" href="tai-ve/Mau_quy_trinh_thu_thuat.xlsx" download>📊 Mẫu Excel</a></section>
+<div class="feat"><div><b>🔎 Tra cứu ICD-10</b><span>Toàn bộ danh mục QĐ 4469/QĐ-BYT, gợi ý khi gõ, lọc theo chương – nhóm – chuyên khoa mắt.</span></div>
+<div><b>🛡️ Kiểm tra mã BHYT</b><span>Cảnh báo mã nhóm, mã dấu (*), thiếu mã (†), mã Z khám sức khỏe, giới hạn tuổi lác – tật khúc xạ.</span></div>
+<div><b>🏥 Khám sức khỏe</b><span>Lái xe (TT 36/2024), người dân – lao động (TT 25/2026), quy đổi thị lực ĐNT/BBT/ST.</span></div></div>
+<p class="note" style="margin-top:16px">Ứng dụng hỗ trợ tra cứu, không thay thế hướng dẫn chuyên môn và quy định hiện hành. Bác sĩ chịu trách nhiệm kết luận cuối cùng.</p>
+</main>
+<footer>Được tạo bởi Cử nhân Điều dưỡng: <b>TRẦN THANH PHÚC</b><br><a href="https://zalo.me/0946156601" target="_blank" rel="noopener">Zalo</a><a href="https://www.facebook.com/tranthanhphucbvdkgr" target="_blank" rel="noopener">Facebook</a></footer>
+<div class="toast" id="t"></div>
+<script>
+document.getElementById('share').onclick=()=>{const u=location.href.replace(/index\.html$/,'');const done=()=>{const t=document.getElementById('t');t.textContent='🔗 Đã sao chép: '+u;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done).catch(()=>{prompt('Sao chép liên kết:',u)})};
+</script></body></html>

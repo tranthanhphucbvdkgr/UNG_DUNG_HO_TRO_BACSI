@@ -1,0 +1,32 @@
+# 👁️ Ứng dụng hỗ trợ bác sĩ – Khoa Mắt, TTYT Giồng Riềng
+
+Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tra cứu ICD-10**, **kiểm tra mã BHYT**, **khám sức khỏe** (lái xe – người dân, người lao động) và **quy trình thủ thuật**.
+
+## 🌐 Dùng trực tuyến
+- Trang chủ: https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/
+- Mở thẳng ứng dụng: https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/ung-dung.html
+
+## 🧩 Tiện ích trình duyệt (Chrome / Edge)
+1. Tải [`tai-ve/KhoaMat_Extension.zip`](tai-ve/KhoaMat_Extension.zip) và giải nén vào một thư mục cố định.
+2. Mở `chrome://extensions` hoặc `edge://extensions`, bật **Chế độ dành cho nhà phát triển**.
+3. Bấm **Tải tiện ích đã giải nén** → chọn thư mục vừa giải nén.
+4. Logo hiện ở góc phải dưới mọi trang web: bấm để mở, bấm lần nữa để thu nhỏ (phím tắt `Alt + K`).
+
+Bản `.crx` và tệp cho phép cài nằm trong thư mục [`tai-ve`](tai-ve) – xem `HUONG_DAN_CAI_CRX.txt`.
+
+## 📁 Cấu trúc kho
+| Đường dẫn | Nội dung |
+|---|---|
+| `index.html` | Trang chủ để chia sẻ |
+| `ung-dung.html` | Ứng dụng (một tệp, chạy offline) |
+| `extension/` | Mã nguồn tiện ích trình duyệt (Manifest V3) |
+| `tai-ve/` | Tệp tải về: tiện ích .zip/.crx, mẫu nhập quy trình Word/Excel |
+
+## 📚 Nguồn dữ liệu và căn cứ
+- Danh mục ICD-10 theo QĐ 4469/QĐ-BYT (dữ liệu tổng hợp từ kho `KhanhDuyMD/icd10-local-lookup`).
+- Luật BHYT sửa đổi số 51/2024/QH15; Thông tư 36/2024/TT-BYT; Thông tư 25/2026/TT-BYT; QĐ 1613/BYT-QĐ.
+
+> Ứng dụng hỗ trợ tra cứu, không thay thế hướng dẫn chuyên môn và quy định hiện hành. Dữ liệu người dùng nhập chỉ lưu trên trình duyệt của máy đang dùng.
+
+---
+Được tạo bởi Cử nhân Điều dưỡng **Trần Thanh Phúc** · [Zalo](https://zalo.me/0946156601) · [Facebook](https://www.facebook.com/tranthanhphucbvdkgr)

@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Cho phep cai tien ich Khoa Mat (knhojmnnlppecodpanhaenpifjeegmei) tu tep .crx tren Google Chrome va Microsoft Edge
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist]
+"901"="knhojmnnlppecodpanhaenpifjeegmei"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallAllowList]
+"901"="knhojmnnlppecodpanhaenpifjeegmei"

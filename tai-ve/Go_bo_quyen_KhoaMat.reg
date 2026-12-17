@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Go bo quyen cho phep (neu can)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist]
+"901"=-
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallAllowList]
+"901"=-
