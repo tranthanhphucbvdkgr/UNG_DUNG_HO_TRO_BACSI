@@ -36,48 +36,57 @@ async function initDir(){try{await IDB.open();const h=await IDB.get('dir');if(h)
 function renderStore(){const n=(STORE.procs||BUILTIN_PROCS).length;const s=dirHandle?(dirOK?`<span class="dot on"></span> Thư mục dữ liệu: <b>${esc(dirHandle.name)}</b> (tự động lưu)`:`<span class="dot"></span> Thư mục "${esc(dirHandle.name)}" chưa cấp quyền – bấm Kết nối lại`):`<span class="dot"></span> Đang lưu trong bộ nhớ trình duyệt (chưa kết nối thư mục)`;
  [$('pStore'),$('hStore')].forEach(e=>e&&(e.innerHTML=s));$('hReconn').style.display=dirHandle&&!dirOK?'':'none'}
 
-/* ====================== DỮ LIỆU ICD (TOÀN BỘ QĐ 4469/QĐ-BYT) ====================== */
-const CK=EYE.ck,ENR=EYE.enr,CH=FULL.ch,BLK=FULL.blk;
+/* ====================== DỮ LIỆU ICD (THÔNG TƯ 06/2026/TT-BYT) ====================== */
+const CK=EYE.ck,ENR=EYE.enr,CH=FULL.ch,BLK=FULL.blk,SB=FULL.sb||[];
+const REMOVED={};(FULL.removed||[]).forEach(r=>REMOVED[r[0]]=r[1]);
 const CKICON={MI:['😌','#ffe9d6'],KG:['💧','#dff1ff'],BD:['🌈','#f3e6ff'],TTT:['🔍','#e6f5ff'],GL:['🌀','#e3f7f1'],DM:['🎯','#ffe3e3'],TK:['🧠','#f6e8ff'],LAC:['👀','#fff3cf'],KX:['👓','#e7f0ff'],CT:['🩹','#ffe8e0'],UB:['🎗️','#ffe6f0'],BT:['👶','#fff0d9'],TT:['🩺','#e6f7ea'],NC:['⚙️','#eef1f5'],Z:['📋','#eef3e8']};
 const CHICON=['🦠','🎗️','🩸','⚗️','🧠','⚡','👁️','👂','❤️','🫁','🍽️','🧴','🦴','🫘','🤰','👶','🧬','🌡️','🩹','🚑','📋','🧪'];
 const CHCOL=['#ffe8e0','#ffe6f0','#ffe3e3','#fff3cf','#f3e6ff','#f6e8ff','#dff1ff','#e6f5ff','#ffe3e3','#e3f7f1','#fff0d9','#ffe9d6','#eef1f5','#e7f0ff','#ffe6f0','#fff0d9','#f3e6ff','#fff3cf','#ffe8e0','#eef1f5','#eef3e8','#e6f7ea'];
+/* Cờ chính thức – Phụ lục TT 06/2026: bit0=cột24 … bit5=cột29 */
+const F_NOMAIN=1,F_NOPREF=2,F_NOUSE=4,F_DEATH=8,F_FEMALE=16,F_MALE=32;
 const DB=[],BY={};
-FULL.codes.forEach(r=>{const raw=r[0],c=raw.replace(/[†*]/g,'');const x={c,raw,n:r[1],en:r[2],b:r[3],ch:BLK[r[3]][1],lv:r[4],kids:[]};
+FULL.codes.forEach(r=>{const raw=r[0],c=raw.replace(/[†*]/g,'');const x={c,raw,n:r[1],en:r[2],b:r[3],ch:BLK[r[3]][1],lv:r[4],fl:r[5]||0,g:r[6]||'',s1:r[7],s2:r[8],kids:[]};
  x.star=/\*$/.test(raw);x.dagger=/†$/.test(raw);const e=ENR[c];if(e){x.eye=1;x.cn=e[0];x.k=e[1];x.s=e[2];x.d=e[3];x.r=e[4];x.w=e[5];x.ef=e[6]}else{x.r=[];x.ef=[]}
  DB.push(x);BY[c]=x});
 DB.forEach(x=>{const p=x.lv===4?x.c.slice(0,3):x.lv===5?x.c.slice(0,5):null;x.p=p&&BY[p]?p:null;if(x.p)BY[x.p].kids.push(x.c)});
-DB.forEach(x=>{x.parent=x.kids.length>0;x.cnt=x.parent&&x.lv===3;
- x._n=norm([x.c,x.c.replace('.',''),x.n,x.en,x.cn||'',x.w||'',x.s||''].join(' '));x._c=norm(x.c).replace('.','')});
+DB.forEach(x=>{x.parent=x.kids.length>0;x.cnt=!!(x.fl&F_NOUSE);
+ x._n=norm([x.c,x.c.replace('.',''),x.n,x.en,x.cn||'',x.w||'',x.s||''].join(' '));x._g=norm(x.g);x._c=norm(x.c).replace('.','')});
 const NCODE=DB.length;
-const has=(x,f)=>{switch(f){case'parent':return x.cnt;case'star':return x.star;case'dagger':return x.dagger;
+const has=(x,f)=>{switch(f){case'parent':return x.cnt;case'nomain':return !!(x.fl&F_NOMAIN);case'nopref':return !!(x.fl&F_NOPREF);case'death':return !!(x.fl&F_DEATH);
+ case'female':return !!(x.fl&F_FEMALE);case'male':return !!(x.fl&F_MALE);case'star':return x.star;case'dagger':return x.dagger;
  case'unspec':return /\.9\d?$/.test(x.c)||/không (đặc hiệu|xác định|rõ)/i.test(x.n);
  case'ext':return /^[VWXY]\d/.test(x.c);case'exam':return /^Z(0[0-9]|1[0-3])/.test(x.c)||x.ef.includes('exam');
  case'symptom':return /^R/.test(x.c)||x.ef.includes('symptom');case'status':return /^Z(2[0-9]|3[0-9]|4[0-9]|5[0-9]|7[0-9]|8[0-9]|9[0-9])/.test(x.c)&&!x.ef.includes('exam')||x.ef.includes('status');
  case'inj':return /^[ST]/.test(x.c);case'newborn':return /^P/.test(x.c)||x.ef.includes('newborn');case'preg':return /^O/.test(x.c);
  default:return x.ef.includes(f)}};
+const TT='<b>TT 06/2026</b> – ';
 function warnings(x){const W=[];const rel=(x.r||[]).map(c=>BY[c]).filter(Boolean);
- if(has(x,'parent'))W.push(['red','⛔','Mã nhóm 3 ký tự có mã con – KHÔNG hợp lệ khi ghi bệnh chính/bệnh kèm theo và thanh toán BHYT. Phải chọn mã chi tiết: '+x.kids.slice(0,12).join(', ')+(x.kids.length>12?'…':'')+'.']);
- else if(x.parent)W.push(['amber','🔢','Mã có các mã chi tiết 5 ký tự ('+x.kids.slice(0,6).join(', ')+'…) – nên dùng mã chi tiết khi xác định được.']);
- if(has(x,'star')){const m=x.n.match(/\(([A-Z]\d\d[^)]*†)\)/);const dg=rel.filter(r=>r.dagger).map(r=>r.c);W.push(['red','⛔','Mã biểu hiện (dấu *) – KHÔNG được dùng làm bệnh chính. Ghi ở bệnh kèm theo, đi cùng mã nguyên nhân (dấu †)'+(dg.length?': '+dg.join(', '):m?': '+m[1]:'')+'.'])}
- if(has(x,'ext'))W.push(['red','⛔','Mã nguyên nhân bên ngoài (Chương XX: V01–Y98) – chỉ ghi ở bệnh kèm theo, không dùng làm bệnh chính.']);
+ /* --- Quy tắc chính thức của Thông tư 06/2026/TT-BYT (cột 24–29 Phụ lục) --- */
+ if(has(x,'parent'))W.push(['red','⛔',TT+'cột 26: mã KHÔNG được sử dụng vì đã có mã 4 hoặc 5 ký tự cụ thể hơn. Chọn mã chi tiết'+(x.kids.length?': '+x.kids.slice(0,12).join(', ')+(x.kids.length>12?'…':''):'')+'.']);
+ if(has(x,'nomain')){const m=x.n.match(/\(([A-Z]\d\d[^)]*†)\)/);const dg=rel.filter(r=>r.dagger).map(r=>r.c);W.push(['red','⛔',TT+'cột 24: mã KHÔNG được dùng là bệnh chính'+(x.star?' (mã biểu hiện *, ghi ở bệnh kèm theo cùng mã nguyên nhân †'+(dg.length?': '+dg.join(', '):m?': '+m[1]:'')+')':'')+'.'])}
+ if(has(x,'nopref'))W.push(['amber','⚠️',TT+'cột 25: mã KHÔNG khuyến khích dùng là bệnh chính – ưu tiên mã bệnh xác định cụ thể hơn.']);
+ if(has(x,'death'))W.push(['red','⚰️',TT+'cột 27: mã CHỈ sử dụng để mã hóa nguyên nhân tử vong – không dùng ghi chẩn đoán khám, chữa bệnh.']);
+ if(has(x,'female'))W.push(['blue','♀️',TT+'cột 28: mã bệnh chỉ có hoặc chủ yếu có ở nữ giới.']);
+ if(has(x,'male'))W.push(['blue','♂️',TT+'cột 29: mã bệnh chỉ có hoặc chủ yếu có ở nam giới.']);
+ if(x.star&&!has(x,'nomain'))W.push(['amber','✳','Mã biểu hiện (dấu *) – thường đi kèm mã nguyên nhân (dấu †).']);
+ if(!has(x,'parent')&&x.parent)W.push(['amber','🔢','Có các mã chi tiết hơn ('+x.kids.slice(0,6).join(', ')+(x.kids.length>6?'…':'')+') – nên dùng khi xác định được.']);
+ if(has(x,'dagger')){const m=x.n.match(/\(([A-Z]\d\d[^)]*\*)\)/);const st=rel.filter(r=>r.star).map(r=>r.c).join(', ')||(m?m[1]:'');W.push(['amber','†','Mã nguyên nhân (dấu †) – nên ghi kèm mã biểu hiện (*)'+(st?': '+st:'')+'.'])}
+ /* --- Quy định BHYT & lưu ý tham khảo (ngoài Thông tư 06) --- */
  if(has(x,'exam'))W.push(['red','💳','Khám sức khỏe, sàng lọc, khám không có bệnh, đo – lắp kính: không thuộc phạm vi BHYT chi trả (Luật BHYT). Thu theo giá dịch vụ.']);
  if(has(x,'nonbhyt'))W.push(['red','💳','Mắt giả và vật tư thay thế tương tự không thuộc phạm vi BHYT chi trả.']);
- if(has(x,'dagger')){const m=x.n.match(/\(([A-Z]\d\d[^)]*\*)\)/);W.push(['amber','†','Mã nguyên nhân (dấu †) – dùng được làm bệnh chính; nên ghi kèm mã biểu hiện (*)'+((rel.filter(r=>r.star).map(r=>r.c).join(', ')||(m?m[1]:''))?': '+(rel.filter(r=>r.star).map(r=>r.c).join(', ')||m[1]):'')+'.'])}
  if(has(x,'kx'))W.push(['amber','👓','Điều trị lác, tật khúc xạ: BHYT chi trả cho người DƯỚI 18 tuổi (Luật 51/2024/QH15, từ 01/7/2025). Người từ đủ 18 tuổi không được BHYT thanh toán; kính mắt không thuộc phạm vi chi trả.']);
  if(has(x,'presby'))W.push(['amber','👓','Lão thị gặp ở người lớn tuổi → không thuộc đối tượng BHYT chi trả điều trị tật khúc xạ.']);
- if(has(x,'unspec')&&!has(x,'parent'))W.push(['amber','⚠️','Mã không đặc hiệu – chỉ dùng khi hồ sơ chưa đủ thông tin; dễ bị giám định từ chối nếu không tương xứng với dịch vụ kỹ thuật/phẫu thuật. Ưu tiên mã chi tiết.']);
- if(has(x,'symptom'))W.push(['amber','⚠️','Mã triệu chứng / dấu hiệu (Chương XVIII hoặc tương đương) – không nên làm bệnh chính khi đã xác định được bệnh.']);
- if(has(x,'status'))W.push(['blue','ℹ️','Mã tình trạng / tiền sử / yếu tố ảnh hưởng sức khỏe – thường ghi ở bệnh kèm theo.']);
- if(has(x,'inj'))W.push(['blue','🩹','Chấn thương, ngộ độc: ghi thêm mã nguyên nhân bên ngoài (V01–Y98) ở bệnh kèm theo; xác định tai nạn lao động/giao thông theo quy định.']);
+ if(has(x,'ext')&&!has(x,'nomain'))W.push(['amber','ℹ️','Mã nguyên nhân bên ngoài (Chương XX) – thường ghi ở bệnh kèm theo, đi cùng mã chấn thương/ngộ độc.']);
+ if(has(x,'unspec')&&!has(x,'parent')&&!has(x,'nopref'))W.push(['blue','ℹ️','Mã không xác định chi tiết – chỉ dùng khi hồ sơ chưa đủ thông tin; nên dùng mã cụ thể nếu đã xác định.']);
+ if(has(x,'inj'))W.push(['blue','🩹','Chấn thương, ngộ độc: ghi thêm mã nguyên nhân bên ngoài (V01–Y98) ở bệnh kèm theo.']);
  if(has(x,'aged'))W.push(['blue','👴','Đục TTT tuổi già – dùng cho người lớn tuổi; người trẻ dùng H26.0, bẩm sinh dùng Q12.0.']);
  if(has(x,'infant'))W.push(['blue','👶','Chỉ dùng cho trẻ sinh non / nhũ nhi.']);
- if(has(x,'newborn'))W.push(['blue','👶','Mã chu sinh (Chương XVI) – dùng cho trẻ sơ sinh/bệnh khởi phát thời kỳ chu sinh.']);
- if(has(x,'preg'))W.push(['blue','🤰','Mã thai nghén – sinh đẻ (Chương XV) – chỉ dùng cho người bệnh nữ đang mang thai/sau sinh.']);
- if(!W.some(w=>w[0]==='red'))W.unshift(['green','✅',x.lv===3?'Mã 3 ký tự hợp lệ (nhóm không có mã con) – dùng được.':'Mã chi tiết hợp lệ – dùng được làm bệnh chính'+(W.length?' (xem lưu ý bên dưới).':'.')]);
+ if(!W.some(w=>w[0]==='red'))W.unshift(['green','✅',(has(x,'nopref')?'Mã hợp lệ nhưng không khuyến khích làm bệnh chính.':'Mã hợp lệ – dùng được làm bệnh chính')+' (danh mục TT 06/2026/TT-BYT).']);
  return W}
-function badges(x){const b=[];if(has(x,'parent'))b.push('<span class="bd red">Mã nhóm</span>');else if(x.star)b.push('<span class="bd red">✳ Không làm bệnh chính</span>');
- if(x.dagger)b.push('<span class="bd amber">† Nguyên nhân</span>');if(has(x,'ext'))b.push('<span class="bd red">Nguyên nhân ngoài</span>');if(has(x,'exam')||has(x,'nonbhyt'))b.push('<span class="bd red">Ngoài BHYT</span>');
- if(has(x,'kx'))b.push('<span class="bd amber">&lt;18 tuổi BHYT</span>');if(has(x,'unspec')&&!has(x,'parent'))b.push('<span class="bd amber">Không đặc hiệu</span>');if(has(x,'symptom'))b.push('<span class="bd amber">Triệu chứng</span>');if(has(x,'status'))b.push('<span class="bd blue">Tình trạng</span>');if(has(x,'inj'))b.push('<span class="bd blue">+ mã nguyên nhân</span>');if(x.eye)b.push('<span class="bd green">👁️ Nhãn khoa</span>');return b.join('')}
+function badges(x){const b=[];if(has(x,'parent'))b.push('<span class="bd red">Đã có mã chi tiết</span>');if(has(x,'nomain'))b.push('<span class="bd red">Không làm bệnh chính</span>');if(has(x,'nopref'))b.push('<span class="bd amber">Không khuyến khích</span>');if(has(x,'death'))b.push('<span class="bd red">Chỉ nguyên nhân tử vong</span>');
+ if(has(x,'female'))b.push('<span class="bd blue">♀ Nữ</span>');if(has(x,'male'))b.push('<span class="bd blue">♂ Nam</span>');
+ if(x.dagger)b.push('<span class="bd amber">† Nguyên nhân</span>');if(x.star)b.push('<span class="bd amber">* Biểu hiện</span>');if(has(x,'exam')||has(x,'nonbhyt'))b.push('<span class="bd red">Ngoài BHYT</span>');
+ if(has(x,'kx'))b.push('<span class="bd amber">&lt;18 tuổi BHYT</span>');if(x.eye)b.push('<span class="bd green">👁️ Nhãn khoa</span>');return b.join('')}
 const isRed=x=>warnings(x).some(w=>w[0]==='red');
 /* giai đoạn / mức độ gợi ý theo nhóm */
 const STAGE=[
@@ -126,13 +135,13 @@ let curEyeOnly=false;
 function onCh(){const ch=$('fCh').value;if(ch!=='')curEyeOnly=false;if($('fCk').value)curEyeOnly=true;
  $('ckChips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',curEyeOnly?!!c.dataset.eye:(c.dataset.ch===ch&&!c.dataset.eye)));
  const bl=BLK.map((b,i)=>[b,i]).filter(([b])=>ch===''||b[1]===+ch);$('fGrp').innerHTML='<option value="">📂 Tất cả nhóm bệnh'+(ch!==''?' của chương':'')+'</option>'+bl.map(([b,i])=>`<option value="${i}">${b[0]} – ${esc(b[2])}</option>`).join('');LIMIT=300;render()}
-function score(x,q,qc){if(!q)return 1;if(qc&&x._c.startsWith(qc))return 100-x._c.length;const toks=q.split(/\s+/);if(!toks.every(t=>x._n.includes(t)))return 0;const nn=norm(x.n);return (nn.startsWith(q)?60:nn.includes(q)?40:20)+(x.eye?5:0)-x.lv}
+function score(x,q,qc){if(!q)return 1;if(qc&&x._c.startsWith(qc))return 100-x._c.length;const toks=q.split(/\s+/);if(!toks.every(t=>x._n.includes(t)))return toks.every(t=>x._n.includes(t)||x._g.includes(t))?5:0;const nn=norm(x.n);return (nn.startsWith(q)?60:nn.includes(q)?40:20)+(x.eye?5:0)-x.lv}
 function filtered(){const q=norm($('q').value.trim()),qc=/^[a-z]\d/.test(q.replace(/\s/g,''))?q.replace(/[\s.]/g,''):'';const ch=$('fCh').value,g=$('fGrp').value,wf=$('fWarn').value,ck=$('fCk').value;
  let L=[];for(const x of DB){if(ch!==''&&x.ch!==+ch)continue;if(g!==''&&x.b!==+g)continue;if(curEyeOnly&&!x.eye)continue;if(ck&&x.k!==ck)continue;const s=score(x,q,qc);if(!s)continue;
-  if(wf&&!(wf==='ok'?!isRed(x):wf==='red'?isRed(x):wf==='star'?(x.star||x.dagger):wf==='unspec'?has(x,'unspec')&&!has(x,'parent'):wf==='kx'?has(x,'kx'):wf==='exam'?(has(x,'exam')||has(x,'nonbhyt')):wf==='eye'?x.eye:true))continue;L.push([s,x])}
+  if(wf&&!(wf==='ok'?!isRed(x):wf==='red'?isRed(x):wf==='nomain'?has(x,'nomain'):wf==='nopref'?has(x,'nopref'):wf==='nouse'?has(x,'parent'):wf==='death'?has(x,'death'):wf==='female'?has(x,'female'):wf==='male'?has(x,'male'):wf==='star'?(x.star||x.dagger):wf==='unspec'?has(x,'unspec')&&!has(x,'parent'):wf==='kx'?has(x,'kx'):wf==='exam'?(has(x,'exam')||has(x,'nonbhyt')):wf==='eye'?x.eye:true))continue;L.push([s,x])}
  if(q)L.sort((a,b)=>b[0]-a[0]);return L.map(a=>a[1])}
-function render(){const L=filtered();$('count').textContent=`🔢 ${L.length.toLocaleString('vi-VN')} mã phù hợp / ${NCODE.toLocaleString('vi-VN')} mã (QĐ 4469/QĐ-BYT)`;$('shown').textContent=L.length>LIMIT?`hiển thị ${LIMIT}/${L.length}`:`${L.length} dòng`;
- const box=$('list');box.innerHTML='';if(!L.length){box.innerHTML='<div class="empty">🙈 Không tìm thấy mã phù hợp.<br>Thử từ khóa khác hoặc bỏ bộ lọc.</div>';return}
+function render(){const L=filtered();$('count').textContent=`🔢 ${L.length.toLocaleString('vi-VN')} mã phù hợp / ${NCODE.toLocaleString('vi-VN')} mã (TT 06/2026/TT-BYT)`;$('shown').textContent=L.length>LIMIT?`hiển thị ${LIMIT}/${L.length}`:`${L.length} dòng`;
+ const box=$('list');box.innerHTML='';if(!L.length){const qq=fixCode($('q').value);if(REMOVED[qq]){box.innerHTML=`<div class="empty">⛔ Mã <b>${esc(qq)}</b> đã bị hủy theo Thông tư 06/2026/TT-BYT.</div>`;showRemoved(qq);return}box.innerHTML='<div class="empty">🙈 Không tìm thấy mã phù hợp.<br>Thử từ khóa khác hoặc bỏ bộ lọc.</div>';return}
  const frag=document.createDocumentFragment();L.slice(0,LIMIT).forEach(x=>frag.append(itemEl(x)));box.append(frag);
  if(L.length>LIMIT){const m=document.createElement('div');m.className='empty';m.innerHTML=`<button>⬇ Hiển thị thêm ${Math.min(300,L.length-LIMIT)} mã</button>`;m.querySelector('button').onclick=()=>{LIMIT+=300;render()};box.append(m)}
  if(!selected||!L.includes(selected)){selected=L.find(x=>!has(x,'parent'))||L[0];detail(selected);const a=[...box.querySelectorAll('.item')].find(e=>e.dataset.c===selected.c);if(a)a.classList.add('active')}}
@@ -151,11 +160,12 @@ function pickSug(i){const x=sugL[i];if(!x)return;$('sug').style.display='none';s
 function sugKey(e){const box=$('sug');if(box.style.display!=='block')return;const items=box.querySelectorAll('.sg[data-i]');
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((el,i)=>el.classList.toggle('on',i===sugIdx));items[sugIdx]?.scrollIntoView({block:'nearest'})}
  else if(e.key==='Enter'){e.preventDefault();pickSug(sugIdx<0?0:sugIdx)}else if(e.key==='Escape'){box.style.display='none'}}
-function goCode(c){c=String(c).replace(/[†*]/g,'');const x=BY[c];if(!x){$('q').value=c;render();return}$('q').value=x.c;$('fCh').value='';$('fCk').value='';curEyeOnly=false;$('fWarn').value='';onCh();selected=x;render();detail(x);$('sug').style.display='none';showPage('icd')}
+function showRemoved(c){$('detail').innerHTML=`<div class="dcode">ICD-10: ${esc(c)}</div><h2>${esc(REMOVED[c])}</h2><div class="alerts"><div class="al red"><span>⛔</span><span>Mã <b>${esc(c)}</b> có trong danh mục cũ (QĐ 4469/QĐ-BYT) nhưng <b>KHÔNG còn</b> trong danh mục ban hành kèm Thông tư 06/2026/TT-BYT (bị hủy, áp dụng từ 01/7/2026). Hãy chọn mã thay thế phù hợp trong cùng nhóm.</span></div></div>`;const sib=DB.filter(y=>y.c.slice(0,3)===c.slice(0,3)).slice(0,20);if(sib.length){$('detail').innerHTML+=`<div class="section"><h3>🔗 Các mã hiện hành cùng nhóm ${esc(c.slice(0,3))}</h3><div class="related">${sib.map(y=>`<button data-code="${y.c}">${esc(y.raw)} · ${esc(y.n.slice(0,40))}</button>`).join('')}</div></div>`;$('detail').querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>goCode(b.dataset.code))}}
+function goCode(c){c=String(c).replace(/[†*]/g,'');const x=BY[c];if(!x){$('q').value=c;render();if(REMOVED[c])showRemoved(c);return}$('q').value=x.c;$('fCh').value='';$('fCk').value='';curEyeOnly=false;$('fWarn').value='';onCh();selected=x;render();detail(x);$('sug').style.display='none';showPage('icd')}
 function detail(x){if(!x){$('detail').innerHTML='<div class="empty">Chọn một mã ở danh sách.</div>';return}const W=warnings(x);
  const procs=getProcs().filter(p=>(p.icd||[]).includes(x.c));const chn=CH[x.ch],bl=BLK[x.b];
  let h=`<div class="dcode">ICD-10: ${esc(x.raw)}</div><h2>${esc(x.n)}</h2><div class="sub" style="font-style:italic">${esc(x.en)}</div>
- <span class="tag" style="background:${CHCOL[x.ch]};color:#24405f">${CHICON[x.ch]} Chương ${chn[0]} (${chn[1]}) – ${esc(chn[2])}</span><span class="tag">📂 ${bl[0]} – ${esc(bl[2])}</span>${x.p?`<span class="tag" style="cursor:pointer" data-code="${x.p}">⬆ Mã cha ${esc(BY[x.p].raw)}</span>`:''}${x.eye?`<span class="tag">${CKICON[x.k][0]} ${esc(CK[x.k])}</span>`:''}
+ <span class="tag" style="background:${CHCOL[x.ch]};color:#24405f">${CHICON[x.ch]} Chương ${chn[0]} (${chn[1]}) – ${esc(chn[2])}</span><span class="tag">📂 ${bl[0]} – ${esc(bl[2])}</span>${x.s1>=0&&SB[x.s1]?`<span class="tag">🗂️ ${esc(SB[x.s1][0])} – ${esc(SB[x.s1][1])}</span>`:''}${x.s2>=0&&SB[x.s2]?`<span class="tag">🗂️ ${esc(SB[x.s2][0])} – ${esc(SB[x.s2][1])}</span>`:''}${x.p?`<span class="tag" style="cursor:pointer" data-code="${x.p}">⬆ Mã cha ${esc(BY[x.p].raw)}</span>`:''}${x.eye?`<span class="tag">${CKICON[x.k][0]} ${esc(CK[x.k])}</span>`:''}
  <div class="alerts">${W.map(w=>`<div class="al ${w[0]}"><span>${w[1]}</span><span>${w[2]}</span></div>`).join('')}</div>`;
  if(x.kids.length)h+=`<div class="section"><h3>📑 Các mã chi tiết (${x.kids.length})</h3>${x.kids.map(c=>`<div class="kid" data-code="${c}"><b>${esc(BY[c].raw)}</b> ${esc(BY[c].n)}</div>`).join('')}</div>`;
  if(!has(x,'parent')){h+=`<div class="section noprint"><h3>✍️ Ghi chẩn đoán</h3><div class="row">${x.c[0]==='H'||x.eye?`<label>Mắt bệnh:</label><select id="eyeSel"><option value="">— không ghi —</option><option value="MP">Mắt phải (MP)</option><option value="MT">Mắt trái (MT)</option><option value="2M">Hai mắt</option></select>`:'<select id="eyeSel" hidden><option value=""></option></select>'}<button class="sm" id="cpDx">📋 Sao chép "Mã – Tên"</button><button class="sm" id="cpCode">📋 Sao chép mã</button><button class="sm" id="cpName">📋 Sao chép tên</button></div></div>
@@ -166,44 +176,44 @@ function detail(x){if(!x){$('detail').innerHTML='<div class="empty">Chọn một
  const rel=(x.r||[]).filter(c=>BY[c]);const sib=x.p?BY[x.p].kids.filter(c=>c!==x.c).slice(0,10):[];
  if(rel.length||sib.length)h+=`<div class="section"><h3>🔗 ${rel.length?'Mã liên quan cần xem xét':'Các mã cùng nhóm'}</h3><div class="related">${(rel.length?rel:sib).map(c=>`<button data-code="${c}" title="${esc(BY[c].n)}">${esc(BY[c].raw)} · ${esc(BY[c].n.slice(0,34))}${BY[c].n.length>34?'…':''}</button>`).join('')}</div>${rel.length?'<p class="sub" style="margin-top:6px">Chỉ để tham khảo phân biệt hoặc mã hóa phối hợp; không tự động áp dụng đồng thời.</p>':''}</div>`;
  if(procs.length)h+=`<div class="section"><h3>🩺 Quy trình thủ thuật liên quan</h3><div class="related">${procs.map(p=>`<button data-proc="${p.id}">${p.icon||'🩺'} ${esc(p.title)}</button>`).join('')}</div></div>`;
+ if(x.g)h+=`<div class="section"><h3>📘 Hướng dẫn mã hóa bổ sung (WHO 2019 – Phụ lục TT 06/2026)</h3><p style="white-space:pre-line">${esc(x.g.replace(/\s+-\s+/g,'\n- '))}</p></div>`;
  if(x.w)h+=`<div class="section"><h3>🏷️ Từ khóa tra cứu</h3><p class="sub">${esc(x.w)}</p></div>`;
  $('detail').innerHTML=h;
  $('detail').querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>goCode(b.dataset.code));
  $('detail').querySelectorAll('[data-proc]').forEach(b=>b.onclick=()=>{showPage('proc');selProc(b.dataset.proc)});
  if(!has(x,'parent')){const upd=()=>{$('courseSuggestion').value=courseText(x,$('eyeSel').value)};upd();$('eyeSel').onchange=upd;
   $('cpDx').onclick=()=>copyText(`${x.c} – ${x.n}${EYEW[$('eyeSel').value]?' '+EYEW[$('eyeSel').value]:''}`);$('cpCode').onclick=()=>copyText(x.c);$('cpName').onclick=()=>copyText(x.n+(EYEW[$('eyeSel').value]?' '+EYEW[$('eyeSel').value]:''));$('cpCourse').onclick=()=>copyText($('courseSuggestion').value)}}
-function exportIcd(){const L=filtered();const rows=[['Ma ICD10','Ten benh (Viet)','Ten benh (Anh)','Chuong','Nhom','Canh bao BHYT','Trieu chung (nhan khoa)','Mo ta - luu y']];L.forEach(x=>rows.push([x.raw,x.n,x.en,CH[x.ch][0]+' '+CH[x.ch][1],BLK[x.b][0]+' - '+BLK[x.b][2],warnings(x).filter(w=>w[0]!=='green').map(w=>w[2]).join(' | '),x.s||'',x.d||'']));download('Danh_muc_ICD10_'+L.length+'_ma.csv',new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));toast(`⬇ Đã xuất ${L.length} mã đang lọc`)}
+function exportIcd(){const L=filtered();const yn=(x,f)=>has(x,f)?'x':'';const rows=[['Ma ICD10','Ten benh (Viet)','Ten benh (Anh)','Chuong','Nhom','Khong dung la benh chinh (c24)','Khong khuyen khich (c25)','Co ma cu the hon (c26)','Chi ma hoa tu vong (c27)','Nu (c28)','Nam (c29)','Huong dan ma hoa bo sung','Canh bao khac','Trieu chung (nhan khoa)']];L.forEach(x=>rows.push([x.raw,x.n,x.en,CH[x.ch][0]+' '+CH[x.ch][1],BLK[x.b][0]+' - '+BLK[x.b][2],yn(x,'nomain'),yn(x,'nopref'),yn(x,'parent'),yn(x,'death'),yn(x,'female'),yn(x,'male'),x.g,warnings(x).filter(w=>w[0]!=='green'&&!/TT 06/.test(w[2])).map(w=>w[2]).join(' | '),x.s||'']));download('Danh_muc_ICD10_TT06_'+L.length+'_ma.csv',new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));toast(`⬇ Đã xuất ${L.length} mã đang lọc`)}
 
 /* ====================== KIỂM TRA MÃ ====================== */
-const RULES=['Mã phải có trong danh mục; mã nhóm 3 ký tự có mã con (VD: H25, H40) không hợp lệ – phải dùng mã 4 ký tự.','Mã dấu (*) không được làm bệnh chính; khi có mã (*) phải có mã nguyên nhân (†) tương ứng trong bộ mã.','Mã nguyên nhân bên ngoài (V01–Y98) không làm bệnh chính.','Mã Z khám sức khỏe/sàng lọc/lắp kính: không thuộc phạm vi BHYT.','Lác (H50.-, H49.- khi điều trị lác) và tật khúc xạ (H52.-): BHYT chỉ chi trả cho người dưới 18 tuổi.','Mã chấn thương (S, T): nên có mã nguyên nhân bên ngoài ở bệnh kèm theo.','Mã không đặc hiệu, mã triệu chứng làm bệnh chính: cảnh báo.','Đục TTT tuổi già (H25.-) ở người trẻ; lão thị ở người < 35 tuổi; mã sơ sinh/ROP ở người lớn: cảnh báo không phù hợp tuổi.','Bệnh võng mạc ĐTĐ: dùng E1x.3† + H36.0*, không dùng H35.0; trùng lặp mã; bệnh chính lặp lại ở bệnh kèm theo.'];
+const RULES=['<b>TT 06/2026 cột 24</b>: mã không được dùng là bệnh chính → lỗi nếu đặt ở bệnh chính.','<b>TT 06/2026 cột 25</b>: mã không khuyến khích dùng là bệnh chính → cảnh báo.','<b>TT 06/2026 cột 26</b>: mã không được sử dụng vì đã có mã 4 hoặc 5 ký tự cụ thể hơn → lỗi ở mọi vị trí.','<b>TT 06/2026 cột 27</b>: mã chỉ dùng mã hóa nguyên nhân tử vong → lỗi khi ghi chẩn đoán khám, chữa bệnh.','<b>TT 06/2026 cột 28, 29</b>: mã chỉ có/chủ yếu có ở nữ hoặc nam → lỗi nếu không khớp giới tính người bệnh.','Mã phải có trong danh mục TT 06/2026; mã bị hủy so với QĐ 4469 → lỗi.','Mã biểu hiện (*) cần có mã nguyên nhân (†) đi kèm trong bộ mã.','BHYT: khám sức khỏe/sàng lọc/lắp kính không thuộc phạm vi chi trả; lác, tật khúc xạ chỉ chi trả cho người dưới 18 tuổi (Luật 51/2024/QH15).','Mã chấn thương, ngộ độc (S, T) nên có mã nguyên nhân bên ngoài (V01–Y98) ở bệnh kèm theo; mã bị lặp; bệnh võng mạc ĐTĐ dùng H36.0* (kèm E1x.3†).'];
 function fixCode(s){let c=s.trim().toUpperCase().replace(/[,\s]/g,'.').replace(/\.+$/,'').replace(/[*†]/g,'');if(/^[A-Z]\d{3,4}$/.test(c))c=c.slice(0,3)+'.'+c.slice(3);return c}
 function runCheck(){const main=fixCode($('cMain').value),subs=$('cSub').value.split(/[;\n]+/).map(fixCode).filter(Boolean),age=$('cAge').value===''?null:+$('cAge').value,type=$('cType').value,sex=$('cSex').value;
  if(!main){$('cOut').innerHTML='<div class="al amber"><span>⚠️</span><span>Chưa nhập mã bệnh chính.</span></div>';return}
- const all=[main,...subs],items=[];const add=(l,i,t)=>items.push([l,i,t]);const X=c=>BY[c];
+ const all=[main,...subs],items=[];const add=(l,i,t)=>items.push([l,i,t]);const X=c=>BY[c];const T6='<b>TT 06/2026</b> ';
  all.forEach((c,i)=>{const x=X(c),role=i===0?'Bệnh chính':'Bệnh kèm';if(!/^[A-Z]\d\d(\.\d{1,2})?$/.test(c)){add('red','⛔',`<b>${esc(c)}</b> (${role}): sai định dạng mã ICD-10.`);return}
-  if(!x){add('red','❓',`<b>${c}</b> (${role}): KHÔNG có trong danh mục ICD-10 (QĐ 4469/QĐ-BYT) – kiểm tra lại mã.`);return}
-  if(has(x,'parent'))add('red','⛔',`<b>${c}</b> (${role}): mã nhóm 3 ký tự có mã con – phải chọn mã chi tiết (${x.kids.slice(0,6).join(', ')}${x.kids.length>6?'…':''}).`);
-  else if(x.parent)add('amber','🔢',`<b>${c}</b>: có mã chi tiết 5 ký tự (${x.kids.slice(0,4).join(', ')}…) – nên dùng nếu xác định được.`);
-  if(i===0){if(x.star)add('red','⛔',`<b>${x.raw}</b>: mã (*) không được làm bệnh chính – chuyển xuống bệnh kèm theo, bệnh chính là mã nguyên nhân (†).`);
-   if(has(x,'ext'))add('red','⛔',`<b>${c}</b>: mã nguyên nhân bên ngoài không làm bệnh chính.`);if(has(x,'symptom'))add('amber','⚠️',`<b>${c}</b>: mã triệu chứng làm bệnh chính – kiểm tra đã có chẩn đoán xác định chưa.`);
-   if(has(x,'unspec')&&!has(x,'parent'))add('amber','⚠️',`<b>${c}</b>: mã không đặc hiệu làm bệnh chính – ưu tiên mã chi tiết.`);if(has(x,'status'))add('amber','⚠️',`<b>${c}</b>: mã tình trạng/yếu tố ảnh hưởng sức khỏe thường không làm bệnh chính.`)}
+  if(!x){if(REMOVED[c])add('red','⛔',`<b>${c}</b> (${role}): mã đã bị HỦY – không còn trong danh mục Thông tư 06/2026/TT-BYT (áp dụng từ 01/7/2026). Tên cũ: ${esc(REMOVED[c])}.`);else add('red','❓',`<b>${c}</b> (${role}): KHÔNG có trong danh mục ICD-10 theo Thông tư 06/2026/TT-BYT – kiểm tra lại mã.`);return}
+  if(has(x,'parent'))add('red','⛔',`${T6}cột 26 – <b>${x.raw}</b> (${role}): không được sử dụng vì đã có mã cụ thể hơn: ${x.kids.slice(0,6).join(', ')}${x.kids.length>6?'…':''}.`);
+  if(has(x,'death'))add('red','⚰️',`${T6}cột 27 – <b>${x.raw}</b>: chỉ dùng mã hóa nguyên nhân tử vong.`);
+  if(i===0){if(has(x,'nomain'))add('red','⛔',`${T6}cột 24 – <b>${x.raw}</b>: KHÔNG được dùng là bệnh chính${x.star?' (mã biểu hiện * – bệnh chính phải là mã nguyên nhân †)':''}.`);
+   if(has(x,'nopref'))add('amber','⚠️',`${T6}cột 25 – <b>${x.raw}</b>: không khuyến khích dùng là bệnh chính.`)}
+  if(sex==='M'&&has(x,'female'))add('red','♀️',`${T6}cột 28 – <b>${x.raw}</b>: mã chỉ có/chủ yếu có ở NỮ – không phù hợp người bệnh nam.`);
+  if(sex==='F'&&has(x,'male'))add('red','♂️',`${T6}cột 29 – <b>${x.raw}</b>: mã chỉ có/chủ yếu có ở NAM – không phù hợp người bệnh nữ.`);
+  if(!sex&&(has(x,'female')||has(x,'male')))add('blue','⚧',`<b>${x.raw}</b>: mã giới hạn giới tính (${has(x,'female')?'nữ':'nam'}) – chọn giới tính để kiểm tra.`);
   if((has(x,'exam')||has(x,'nonbhyt'))&&type==='bhyt')add('red','💳',`<b>${c}</b>: không thuộc phạm vi BHYT chi trả.`);
   if(has(x,'kx')&&type==='bhyt'){if(age===null)add('amber','👓',`<b>${c}</b>: điều trị lác/tật khúc xạ – nhập tuổi để kiểm tra (BHYT chỉ chi trả &lt; 18 tuổi).`);else if(age>=18)add('red','👓',`<b>${c}</b>: người ${age} tuổi – điều trị lác/tật khúc xạ KHÔNG được BHYT thanh toán (chỉ &lt; 18 tuổi).`);else add('green','👓',`<b>${c}</b>: người ${age} tuổi – thuộc đối tượng BHYT chi trả điều trị lác/tật khúc xạ.`)}
-  if(has(x,'preg')&&sex==='M')add('red','🤰',`<b>${c}</b>: mã thai nghén – sinh đẻ không dùng cho người bệnh nam.`);
-  if(/^(N4[0-9]|C6[0-3]|D29)/.test(c)&&sex==='F')add('red','⚧',`<b>${c}</b>: mã bệnh cơ quan sinh dục nam – không phù hợp người bệnh nữ.`);
-  if(/^(N7[0-9]|N8[0-9]|N9[0-8]|C5[1-8]|D2[5-8])/.test(c)&&sex==='M')add('red','⚧',`<b>${c}</b>: mã bệnh cơ quan sinh dục nữ – không phù hợp người bệnh nam.`);
   if(age!==null){if(has(x,'aged')&&age<40)add('amber','👴',`<b>${c}</b>: đục TTT tuổi già ở người ${age} tuổi – cân nhắc H26.0.`);if(has(x,'presby')&&age<35)add('amber','👓',`<b>${c}</b>: lão thị ở người ${age} tuổi – kiểm tra lại.`);if(/^P/.test(c)&&age>=1)add('amber','👶',`<b>${c}</b>: mã chu sinh – chỉ dùng cho bệnh khởi phát thời kỳ chu sinh.`);if(has(x,'infant')&&age>=3)add('amber','👶',`<b>${c}</b>: mã ROP – chỉ dùng cho trẻ sinh non/nhũ nhi.`);if(has(x,'preg')&&(age<10||age>60))add('amber','🤰',`<b>${c}</b>: mã thai nghén ở người ${age} tuổi – kiểm tra lại.`)}});
  const xs=all.map(X).filter(Boolean);
  xs.filter(x=>x.star).forEach(s=>{const ds=xs.filter(d=>d.dagger);const rel=ds.filter(d=>(s.r||[]).includes(d.c)||(d.r||[]).includes(s.c)||s.n.includes(d.c.slice(0,3))||d.n.includes(s.c.slice(0,3)));
-  if(!ds.length)add('red','⛔',`<b>${s.raw}</b>: thiếu mã nguyên nhân (†) đi kèm${(s.n.match(/\(([^)]*†)\)/)||[])[1]?' – gợi ý: '+s.n.match(/\(([^)]*†)\)/)[1]:''}.`);else if(!rel.length)add('amber','⚠️',`<b>${s.raw}</b>: kiểm tra mã (†) ${ds.map(d=>d.raw).join(', ')} có đúng là nguyên nhân của biểu hiện này không.`)});
- xs.filter(x=>x.dagger).forEach(d=>{if(!xs.some(x=>x.star))add('blue','†',`<b>${d.raw}</b>: nên ghi thêm mã biểu hiện (*) tương ứng${(d.n.match(/\(([^)]*\*)\)/)||[])[1]?' – gợi ý: '+d.n.match(/\(([^)]*\*)\)/)[1]:''}.`)});
+  if(!ds.length)add('amber','⚠️',`<b>${s.raw}</b>: mã biểu hiện (*) – kiểm tra đã ghi mã nguyên nhân (†) đi kèm${(s.n.match(/\(([^)]*†)\)/)||[])[1]?' – gợi ý: '+s.n.match(/\(([^)]*†)\)/)[1]:''}.`);else if(!rel.length)add('amber','⚠️',`<b>${s.raw}</b>: kiểm tra mã (†) ${ds.map(d=>d.raw).join(', ')} có đúng là nguyên nhân của biểu hiện này không.`)});
+ xs.filter(x=>x.dagger).forEach(d=>{if(!xs.some(x=>x.star))add('blue','†',`<b>${d.raw}</b>: có thể ghi thêm mã biểu hiện (*) tương ứng${(d.n.match(/\(([^)]*\*)\)/)||[])[1]?' – gợi ý: '+d.n.match(/\(([^)]*\*)\)/)[1]:''}.`)});
  if(xs.some(x=>has(x,'inj'))&&!all.some(c=>/^[VWXY]\d/.test(c)))add('amber','🩹','Có mã chấn thương/ngộ độc nhưng chưa có mã nguyên nhân bên ngoài (V01–Y98) ở bệnh kèm theo.');
  if(all.some(c=>/^E1[0-4]\.3/.test(c))&&all.includes('H35.0'))add('amber','⚠️','Bệnh võng mạc ĐTĐ nên mã H36.0* (kèm E1x.3†), không dùng H35.0.');
  if(xs.some(x=>/^H25\./.test(x.c))&&xs.some(x=>x.c==='H26.0'))add('amber','⚠️','Đồng thời H25.- và H26.0 – mâu thuẫn nhóm tuổi đục TTT.');
  const dup=all.filter((c,i)=>all.indexOf(c)!==i);if(dup.length)add('amber','♊',`Mã bị lặp: ${[...new Set(dup)].join(', ')}.`);
  const red=items.filter(i=>i[0]==='red').length,amb=items.filter(i=>i[0]==='amber').length;
- const head=red?`<div class="result no"><h3>⛔ Có ${red} lỗi cần sửa${amb?` · ${amb} cảnh báo`:''}</h3></div>`:amb?`<div class="result na" style="background:var(--amberbg);border-color:#f3d79f"><h3>⚠️ Không có lỗi chặn, ${amb} cảnh báo cần xem lại</h3></div>`:`<div class="result ok"><h3>✅ Bộ mã hợp lệ theo các quy tắc kiểm tra</h3></div>`;
- $('cOut').innerHTML=head+`<div class="alerts">${items.map(w=>`<div class="al ${w[0]}"><span>${w[1]}</span><span>${w[2]}</span></div>`).join('')}</div><div class="sub" style="margin-top:6px">Bộ mã: <b>${all.map(c=>`<a href="#" data-go="${c}">${BY[c]?esc(BY[c].raw):c}</a>${BY[c]?' – '+esc(BY[c].n):''}`).join('<br>')}</b></div>`;
+ const head=red?`<div class="result no"><h3>⛔ Có ${red} lỗi cần sửa${amb?` · ${amb} cảnh báo`:''}</h3></div>`:amb?`<div class="result na" style="background:var(--amberbg);border-color:#f3d79f"><h3>⚠️ Không có lỗi chặn, ${amb} cảnh báo cần xem lại</h3></div>`:`<div class="result ok"><h3>✅ Bộ mã hợp lệ theo Thông tư 06/2026/TT-BYT và các quy tắc kiểm tra</h3></div>`;
+ $('cOut').innerHTML=head+`<div class="alerts">${items.map(w=>`<div class="al ${w[0]}"><span>${w[1]}</span><span>${w[2]}</span></div>`).join('')}</div><div class="sub" style="margin-top:6px">Bộ mã: <b>${all.map(c=>`<a href="#" data-go="${c}">${BY[c]?esc(BY[c].raw):c}</a>${BY[c]?' – '+esc(BY[c].n):REMOVED[c]?' – (đã hủy) '+esc(REMOVED[c]):''}`).join('<br>')}</b></div>`;
  $('cOut').querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();goCode(a.dataset.go)})}
 
 /* ====================== THỊ LỰC ====================== */
@@ -452,8 +462,8 @@ function init(){initNurse();fillVA();if(EMBED)document.body.classList.add('embed
  $('clear').onclick=()=>{$('q').value='';$('fWarn').value='';$('fCk').value='';$('fCh').value='';curEyeOnly=false;onCh();$('q').focus()};
  document.querySelectorAll('.kscard').forEach(c=>c.onclick=()=>showKs(c.dataset.ks));$('vcType').onchange=()=>{const t=$('vcType').value;$('vcVal').disabled=!['dec','p10','s5','s20','s6','logmar','dnt'].includes(t);vaConvert()};$('vcVal').oninput=vaConvert;$('export').onclick=exportIcd;
  $('cRun').onclick=runCheck;[$('cMain'),$('cAge')].forEach(e=>e.addEventListener('keydown',ev=>{if(ev.key==='Enter')runCheck()}));
- document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [m,s,a]=b.dataset.ex.split('|');$('cMain').value=m;$('cSub').value=s;$('cAge').value=a;runCheck()});
- $('ruleList').innerHTML='<ol style="margin:0 0 0 18px;padding:0">'+RULES.map(r=>`<li>${esc(r)}</li>`).join('')+'</ol>';
+ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [m,s,a,g]=b.dataset.ex.split('|');$('cMain').value=m;$('cSub').value=s;$('cAge').value=a;$('cSex').value=g||'';runCheck()});
+ $('ruleList').innerHTML='<ol style="margin:0 0 0 18px;padding:0">'+RULES.map(r=>`<li>${r}</li>`).join('')+'</ol>';
  $('dCls').onchange=()=>{const g=drvGroup($('dCls').value);$('dGrpInfo').innerHTML=g?`➡️ Áp dụng tiêu chuẩn <b>Nhóm ${g}</b>${g===3?' – nhập thị lực từng mắt, số kính và thị trường':''}`:''};
  $('dRun').onclick=drvEval;$('dReset').onclick=()=>{document.querySelectorAll('#p-drv input,#p-drv select').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});$('dOut').innerHTML='';$('dGrpInfo').innerHTML='';['dBn','dBc'].forEach(i=>{$(i).dataset.manual='';$(i).classList.remove('vaauto')});drvLive()};
  $('wForm').onchange=()=>{const f=$('wForm').value;$('wF1').style.display=f==='1'?'':'none';$('wF23').style.display=f==='1'?'none':'';$('wF3').style.display=f==='3'?'':'none';$('wOut').innerHTML=''};
