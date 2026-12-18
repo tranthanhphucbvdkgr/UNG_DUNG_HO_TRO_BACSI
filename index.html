@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 12px 30p
 <li>Gõ <span class="kbd">chrome://extensions</span> (Chrome) hoặc <span class="kbd">edge://extensions</span> (Edge) vào thanh địa chỉ.</li>
 <li>Bật <b>Chế độ dành cho nhà phát triển</b> (Developer mode).</li>
 <li>Bấm <b>Tải tiện ích đã giải nén</b> (Load unpacked) → chọn thư mục vừa giải nén.</li>
-<li>Cài xong, trang chào mừng tự mở. Vào một <b>trang web bất kỳ</b> (VD: google.com) – logo hiện ở góc phải dưới, kể cả các tab đã mở sẵn. Phím tắt <span class="kbd">Alt + K</span> để mở / thu nhỏ.</li></ol>
+<li>Cài xong, trang chào mừng tự mở. Vào một <b>trang web bất kỳ</b> (VD: google.com) – logo hiện ở góc phải dưới, kể cả các tab đã mở sẵn. Bấm logo để mở, bấm lần nữa hoặc bấm ra ngoài để thu nhỏ; kéo logo hoặc thanh tiêu đề để di chuyển. Phím tắt <span class="kbd">Alt + K</span> mở / thu nhỏ, <span class="kbd">Alt + Shift + K</span> đưa logo về góc phải dưới.</li></ol>
 <p class="note">⚠️ Trang mới (New tab), trang Cài đặt và Cửa hàng tiện ích <b>không cho phép</b> tiện ích hiển thị – ở các trang này hãy bấm biểu tượng tiện ích trên thanh công cụ (nên ghim 📌 tiện ích).</p>
 <p class="note">Cập nhật phiên bản mới: tải lại tệp .zip, chép đè vào thư mục cũ, rồi bấm nút ↻ Tải lại trên thẻ tiện ích. Dữ liệu đã lưu được giữ nguyên.</p></section>
 <section class="card sec"><h2><span class="ic">📄</span>Tệp mẫu nhập quy trình thủ thuật</h2><p>Dùng để soạn quy trình rồi nhập vào tab "Quy trình thủ thuật".</p>
@@ -50,11 +50,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 12px 30p
 <div class="feat" style="grid-template-columns:repeat(2,1fr)"><div><b>🔎 Tra cứu ICD-10</b><span>Toàn bộ danh mục QĐ 4469/QĐ-BYT, gợi ý khi gõ, lọc theo chương – nhóm – chuyên khoa mắt.</span></div>
 <div><b>🛡️ Kiểm tra mã BHYT</b><span>Cảnh báo mã nhóm, mã dấu (*), thiếu mã (†), mã Z khám sức khỏe, giới hạn tuổi lác – tật khúc xạ.</span></div>
 <div><b>🏥 Khám sức khỏe</b><span>Lái xe (TT 36/2024), người dân – lao động (TT 25/2026), quy đổi thị lực ĐNT/BBT/ST.</span></div>
-<div><b>👩‍⚕️ Hỗ trợ điều dưỡng</b><span>Mở <a href="https://tranthanhphucbvdkgr.github.io/Nursing_Support/" target="_blank" rel="noopener">Ứng dụng hỗ trợ điều dưỡng</a> ngay trong ứng dụng Khoa Mắt.</span></div></div>
+<div><b>👩‍⚕️ Hỗ trợ điều dưỡng</b><span>Mở <a href="https://tranthanhphucbvdkgr.github.io/Nursing_Support/" target="_blank" rel="noopener"><b>Nursing Support</b></a> ngay trong ứng dụng Khoa Mắt.</span></div></div>
 <p class="note" style="margin-top:16px">Ứng dụng hỗ trợ tra cứu, không thay thế hướng dẫn chuyên môn và quy định hiện hành. Bác sĩ chịu trách nhiệm kết luận cuối cùng.</p>
 </main>
 <footer>Được tạo bởi Cử nhân Điều dưỡng: <b>TRẦN THANH PHÚC</b><br><a href="https://zalo.me/0946156601" target="_blank" rel="noopener">Zalo</a><a href="https://www.facebook.com/tranthanhphucbvdkgr" target="_blank" rel="noopener">Facebook</a></footer>
 <div class="toast" id="t"></div>
 <script>
-document.getElementById('share').onclick=()=>{const u=location.href.replace(/index\.html$/,'');const done=()=>{const t=document.getElementById('t');t.textContent='🔗 Đã sao chép: '+u;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done).catch(()=>{prompt('Sao chép liên kết:',u)})};
+document.getElementById('share').onclick=()=>{const u=location.href.replace(/index\.html$/,'');const done=()=>{const t=document.getElementById('t');t.textContent='🔗 Đã sao chép liên kết trang chủ – dán để chia sẻ';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done).catch(()=>{prompt('Sao chép liên kết:',u)})};
 </script></body></html>

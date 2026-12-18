@@ -14,9 +14,11 @@ CÀI ĐẶT (Google Chrome hoặc Microsoft Edge)
 6. Mở hoặc tải lại một trang web bất kỳ: nút logo tròn sẽ hiện ở góc phải dưới.
 
 SỬ DỤNG
-- Bấm logo: mở cửa sổ làm việc. Bấm logo lần nữa (hoặc nút "— Thu nhỏ"): thu nhỏ lại.
+- Bấm logo: mở cửa sổ làm việc. Bấm logo lần nữa, bấm ra ngoài cửa sổ, nhấn Esc hoặc nút "— Thu nhỏ": thu nhỏ lại.
   Thu nhỏ không làm mất nội dung đang nhập.
-- Kéo logo để đổi vị trí; ứng dụng nhớ vị trí cho lần sau.
+- Kéo logo để đổi vị trí (ứng dụng nhớ vị trí); kéo thanh tiêu đề để di chuyển cửa sổ.
+- Alt + Shift + K: đưa logo về góc phải dưới nếu kéo lạc chỗ.
+- Khi in trang web, logo và cửa sổ tự ẩn, không in ra giấy.
 - "⤢ Phóng to" (hoặc bấm đúp thanh tiêu đề): cửa sổ lớn gần toàn màn hình.
 - "↗ Mở tab riêng": mở ứng dụng trong một tab (dùng khi cần chọn thư mục dữ liệu).
 - Phím tắt: Alt + K để mở / thu nhỏ.

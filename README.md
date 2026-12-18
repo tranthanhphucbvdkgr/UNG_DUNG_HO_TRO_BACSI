@@ -1,10 +1,11 @@
 # 👁️ Ứng dụng hỗ trợ bác sĩ – Khoa Mắt, TTYT Giồng Riềng
 
-Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tra cứu ICD-10**, **kiểm tra mã BHYT**, **khám sức khỏe** (lái xe – người dân, người lao động), **quy trình thủ thuật** và tab **Hỗ trợ điều dưỡng** (mở [Ứng dụng hỗ trợ điều dưỡng](https://tranthanhphucbvdkgr.github.io/Nursing_Support/) ngay trong ứng dụng).
+Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tra cứu ICD-10**, **kiểm tra mã BHYT**, **khám sức khỏe** (lái xe – người dân, người lao động), **quy trình thủ thuật** và tab **Hỗ trợ điều dưỡng** (mở [Nursing Support](https://tranthanhphucbvdkgr.github.io/Nursing_Support/) ngay trong ứng dụng).
 
 ## 🌐 Dùng trực tuyến
-- Trang chủ: https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/
-- Mở thẳng ứng dụng: https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/ung-dung.html
+- 🏠 [**Trang chủ – Ứng dụng hỗ trợ bác sĩ**](https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/)
+- 🚀 [**Mở ứng dụng Khoa Mắt**](https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/ung-dung.html)
+- 👩‍⚕️ [**Nursing Support**](https://tranthanhphucbvdkgr.github.io/Nursing_Support/)
 
 ## 🧩 Tiện ích trình duyệt (Chrome / Edge)
 1. Tải [`tai-ve/KhoaMat_Extension.zip`](tai-ve/KhoaMat_Extension.zip) và giải nén vào một thư mục cố định.
