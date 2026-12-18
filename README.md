@@ -7,6 +7,11 @@ Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tr
 - 🚀 [**Mở ứng dụng Khoa Mắt**](https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/ung-dung.html)
 - 👩‍⚕️ [**Nursing Support**](https://tranthanhphucbvdkgr.github.io/Nursing_Support/)
 
+## 📱 App Android – Doctors Support
+- Tải [`tai-ve/DoctorsSupport.apk`](tai-ve/DoctorsSupport.apk), mở file trên điện thoại, cho phép cài từ nguồn không xác định (nếu Play Protect cảnh báo, chọn "Vẫn cài đặt"). Android 5.0 trở lên.
+- Chạy offline; tab Hỗ trợ điều dưỡng, đối chiếu tờ HDSD FDA và nút hỏi ChatGPT/Claude cần mạng. Sao lưu, tải mẫu, in phiếu dùng hộp thoại lưu/in của Android.
+- Mã nguồn trong `android/`; đóng gói bằng `android/build.sh` (khóa ký giữ riêng, không đưa lên kho).
+
 ## 🧩 Tiện ích trình duyệt (Chrome / Edge)
 1. Tải [`tai-ve/KhoaMat_Extension.zip`](tai-ve/KhoaMat_Extension.zip) và giải nén vào một thư mục cố định.
 2. Mở `chrome://extensions` hoặc `edge://extensions`, bật **Chế độ dành cho nhà phát triển**.
