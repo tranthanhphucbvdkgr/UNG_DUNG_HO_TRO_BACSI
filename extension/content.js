@@ -1,12 +1,14 @@
 (() => {
-  if (window.top !== window || document.getElementById('khoamat-ext-host')) return;
+  if (window.top !== window) return;
+  const VER = chrome.runtime.getManifest().version;
+  const old = document.getElementById('khoamat-ext-host');
+  if (old) { if (old.dataset.v === VER) return; old.remove(); }
   const host = document.createElement('div');
-  host.id = 'khoamat-ext-host';
+  host.id = 'khoamat-ext-host'; host.dataset.v = VER;
   host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;right:0;bottom:0;width:0;height:0;';
   const root = host.attachShadow({ mode: 'open' });
   const LOGO = chrome.runtime.getURL('logo.png');
-  root.innerHTML = `
-<style>
+  const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
 .fab{position:fixed;right:22px;bottom:22px;width:68px;height:68px;border-radius:50%;cursor:pointer;border:3px solid #fff;
@@ -31,12 +33,15 @@
 .bar button:hover{background:rgba(255,255,255,.28)}
 iframe{flex:1;width:100%;border:0;background:#f2f6fb}
 .load{flex:1;display:grid;place-items:center;color:#14325a;font-size:15px;font-weight:600}
-</style>
+`;
+  try { const sh = new CSSStyleSheet(); sh.replaceSync(CSS); root.adoptedStyleSheets = [sh]; } catch (e) { const st = document.createElement('style'); st.textContent = CSS; root.appendChild(st); }
+  root.innerHTML += `
+
 <div class="panel hide" id="panel"><div class="bar" id="bar"><img src="${LOGO}" alt=""><b>👁️ Khoa Mắt – ICD-10 · Khám sức khỏe · Quy trình thủ thuật</b>
 <button id="size" title="Phóng to / thu về">⤢ Phóng to</button><button id="tab" title="Mở trong tab riêng (dùng được chọn thư mục dữ liệu)">↗ Mở tab riêng</button><button id="min" title="Thu nhỏ">— Thu nhỏ</button></div>
 <div class="load" id="load">⏳ Đang mở ứng dụng…</div></div>
 <div class="wrapfab"><button class="fab" id="fab" title="Khoa Mắt"><img src="${LOGO}" alt="Logo Trần Thanh Phúc"></button><span class="tip" id="tip">👁️ Khoa Mắt – bấm để mở</span><span class="x" id="x" title="Ẩn nút trên trang này">✕</span></div>`;
-  document.documentElement.appendChild(host);
+  (document.body || document.documentElement).appendChild(host);
   const $ = (id) => root.getElementById(id);
   const panel = $('panel'), fab = $('fab');
   let open = false, frame = null, big = false;
@@ -61,7 +66,7 @@ iframe{flex:1;width:100%;border:0;background:#f2f6fb}
   }
   // Kéo nút logo để đổi vị trí (bấm không kéo = mở/thu nhỏ)
   let drag = null;
-  fab.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, r: parseInt(getComputedStyle(fab).right), b: parseInt(getComputedStyle(fab).bottom), moved: false }; fab.setPointerCapture(e.pointerId); });
+  fab.addEventListener('pointerdown', (e) => { if (!chrome.runtime || !chrome.runtime.id) { host.remove(); return; } drag = { x: e.clientX, y: e.clientY, r: parseInt(getComputedStyle(fab).right), b: parseInt(getComputedStyle(fab).bottom), moved: false }; fab.setPointerCapture(e.pointerId); });
   fab.addEventListener('pointermove', (e) => {
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;

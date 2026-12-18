@@ -11,6 +11,7 @@ Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tr
 2. Mở `chrome://extensions` hoặc `edge://extensions`, bật **Chế độ dành cho nhà phát triển**.
 3. Bấm **Tải tiện ích đã giải nén** → chọn thư mục vừa giải nén.
 4. Logo hiện ở góc phải dưới mọi trang web: bấm để mở, bấm lần nữa để thu nhỏ (phím tắt `Alt + K`).
+   - Trang mới (New tab), trang Cài đặt và Cửa hàng tiện ích không cho tiện ích hiển thị: bấm biểu tượng tiện ích trên thanh công cụ để mở ứng dụng.
 
 Bản `.crx` và tệp cho phép cài nằm trong thư mục [`tai-ve`](tai-ve) – xem `HUONG_DAN_CAI_CRX.txt`.
 

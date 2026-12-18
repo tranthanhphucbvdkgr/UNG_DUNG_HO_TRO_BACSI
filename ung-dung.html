@@ -847,7 +847,12 @@ function init(){initNurse();fillVA();if(EMBED)document.body.classList.add('embed
  $('hResetProc').onclick=()=>{if(confirm('Đưa danh mục quy trình về 14 quy trình gốc? Các quy trình bổ sung/chỉnh sửa sẽ bị xóa (nên Sao lưu trước).')){STORE.procs=null;save();curProc=null;renderProcList();toast('↩︎ Đã khôi phục quy trình gốc')}};
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();showPage('icd');$('q').focus()}});
  $('mClose').onclick=closeModal;document.querySelectorAll('[data-imp]').length;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
- refreshAll();initDir();try{showKs(localStorage.getItem('km_ks')||'drv')}catch(e){showKs('drv')}let t='icd';try{t=sessionStorage.getItem('km_tab')||'icd'}catch(e){}showPage(t)}
+ refreshAll();initDir();if(/chao-mung/.test(location.search))setTimeout(()=>openModal('🎉 Đã cài tiện ích Khoa Mắt thành công',`<div class="sec-title"><div class="big">👁️</div><div><h2>Logo nổi đã sẵn sàng</h2><p>Phiên bản ${esc(APP_VER)}</p></div></div>
+<ol style="margin:0 0 0 18px;padding:0;line-height:1.9"><li>Mở <b>một trang web bất kỳ</b> (VD: google.com, cổng BHYT, trang bệnh viện) – logo tròn hiện ở <b>góc phải dưới</b>. Các tab đã mở sẵn cũng tự có logo, không cần tải lại.</li>
+<li>Bấm logo để <b>mở cửa sổ làm việc</b>, bấm lần nữa để <b>thu nhỏ</b>. Phím tắt <span class="kbd">Alt + K</span>.</li>
+<li><b>Trang mới (New tab), trang Cài đặt, Cửa hàng tiện ích</b>: trình duyệt không cho tiện ích hiển thị ở đây – hãy bấm <b>biểu tượng tiện ích trên thanh công cụ</b> để mở ứng dụng.</li>
+<li>Nên <b>ghim</b> tiện ích: bấm biểu tượng mảnh ghép 🧩 trên thanh công cụ → bấm 📌 cạnh "Khoa Mắt".</li>
+<li>Trang mở từ tệp trên máy (file://): vào trang quản lý tiện ích → Chi tiết → bật "Cho phép truy cập vào URL của tệp".</li></ol>`,[btn('👌 Bắt đầu dùng','primary',closeModal)]),300);try{showKs(localStorage.getItem('km_ks')||'drv')}catch(e){showKs('drv')}let t='icd';try{t=sessionStorage.getItem('km_tab')||'icd'}catch(e){}showPage(t)}
 async function boot(){loadLocal();if(HAS_CS){try{const r=await chrome.storage.local.get(LS_KEY);const d=r&&r[LS_KEY];if(d&&(d.savedAt||0)>=(STORE.savedAt||0))STORE=Object.assign(STORE,d)}catch(e){}}init()}
 boot();
 

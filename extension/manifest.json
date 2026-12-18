@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Khoa Mắt – ICD-10 · Khám sức khỏe · Quy trình",
   "short_name": "Khoa Mắt",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Tra cứu ICD-10, kiểm tra mã BHYT, khám sức khỏe, quy trình thủ thuật – Khoa Mắt, TTYT Giồng Riềng. Tác giả: Trần Thanh Phúc.",
   "author": "Trần Thanh Phúc",
   "icons": {
@@ -23,7 +23,8 @@
   },
   "permissions": [
     "storage",
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "scripting"
   ],
   "content_scripts": [
     {
@@ -49,5 +50,9 @@
       ]
     }
   ],
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw22P0a4b0C8B+4u6JmpijqvpUH7LatV1buOTK3M0c/mF0NTweusIAyVNqTHNK0428gp8JE4OfFyEMOEzOS3deglbX0iu8sCYw+g8UKAm8WL43GCqIhgo8EMvoZdTJszraRj4530Zq2AwRrQZwmUswZEqAthapRn0WE9/loWvd5AlKiEcdVsSSkRPWZizj2hMdqbUYzfuUk58TLnB7+oMjwQVqyWHLSlXRmsDyemHAH4uENHobjakQa9q0BRFc9gpq1AS7KnsphMIwtqW2qiarqx3/KMCP5BUuCmBepG2r/Qhb27KC1Al3Ea1XsaC26MeBEnCzSlLNrjcM8P+DDIk2QIDAQAB"
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw22P0a4b0C8B+4u6JmpijqvpUH7LatV1buOTK3M0c/mF0NTweusIAyVNqTHNK0428gp8JE4OfFyEMOEzOS3deglbX0iu8sCYw+g8UKAm8WL43GCqIhgo8EMvoZdTJszraRj4530Zq2AwRrQZwmUswZEqAthapRn0WE9/loWvd5AlKiEcdVsSSkRPWZizj2hMdqbUYzfuUk58TLnB7+oMjwQVqyWHLSlXRmsDyemHAH4uENHobjakQa9q0BRFc9gpq1AS7KnsphMIwtqW2qiarqx3/KMCP5BUuCmBepG2r/Qhb27KC1Al3Ea1XsaC26MeBEnCzSlLNrjcM8P+DDIk2QIDAQAB",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
 }
