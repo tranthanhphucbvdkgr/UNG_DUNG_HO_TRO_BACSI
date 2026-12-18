@@ -26,6 +26,7 @@ Bản `.crx` và tệp cho phép cài nằm trong thư mục [`tai-ve`](tai-ve) 
 
 ## 📚 Nguồn dữ liệu và căn cứ
 - **Danh mục mã bệnh ICD-10 theo Thông tư 06/2026/TT-BYT** ngày 02/4/2026 của Bộ Y tế (hiệu lực 01/7/2026): 15.844 mã, đọc trực tiếp từ Phụ lục chính thức (tệp `06-byt-kem.pdf`, Cổng TTĐT Chính phủ), gồm tên Việt – Anh, chương, khối, hướng dẫn mã hóa bổ sung WHO 2019 và các cột quy tắc 24–29. Ứng dụng cảnh báo 208 mã có trong QĐ 4469/QĐ-BYT nhưng đã bị hủy.
+- **Tab Tương tác thuốc** (từ bản 4.1): 206 hoạt chất (gồm 32 thuốc nhỏ mắt), 13 biệt dược phối hợp, 14 nhóm thực phẩm/chất, 25 bệnh nền gắn mã ICD-10; hơn 400 quy tắc tương tác thuốc – thuốc, thuốc – thực phẩm, thuốc – bệnh, theo tuổi/thai kỳ do trợ lý AI biên soạn từ kiến thức dược lý chuẩn (tờ HDSD, Dược thư, BNF, Stockley), **chưa qua thẩm định của Hội đồng Thuốc và Điều trị**, chỉ để tham khảo. Khi có mạng, đối chiếu thêm tờ HDSD của FDA Mỹ qua [openFDA](https://open.fda.gov/) (dữ liệu công cộng CC0).
 - Luật BHYT sửa đổi số 51/2024/QH15; Thông tư 36/2024/TT-BYT; Thông tư 25/2026/TT-BYT; QĐ 1613/BYT-QĐ.
 
 > Ứng dụng hỗ trợ tra cứu, không thay thế hướng dẫn chuyên môn và quy định hiện hành. Dữ liệu người dùng nhập chỉ lưu trên trình duyệt của máy đang dùng.

@@ -116,6 +116,7 @@ details>summary::-webkit-details-marker{display:none}details>summary:after{conte
 <button class="tab" data-p="chk"><span class="ic">🛡️</span><span class="lb">Kiểm tra mã BHYT</span></button>
 <button class="tab" data-p="ks"><span class="ic">🏥</span><span class="lb">Khám sức khỏe</span></button>
 <button class="tab" data-p="proc"><span class="ic">🩺</span><span class="lb">Quy trình thủ thuật</span></button>
+<button class="tab" data-p="tt"><span class="ic">💊</span><span class="lb">Tương tác thuốc</span></button>
 <button class="tab" data-p="nurse"><span class="ic">👩‍⚕️</span><span class="lb">Hỗ trợ điều dưỡng</span></button>
 <button class="tab" data-p="help"><span class="ic">📘</span><span class="lb">Hướng dẫn &amp; lưu trữ</span></button>
 </nav></header>
@@ -317,6 +318,7 @@ details>summary::-webkit-details-marker{display:none}details>summary:after{conte
 </section>
 
 <!-- ============ TAB: HỖ TRỢ ĐIỀU DƯỠNG ============ -->
+<section class="page" id="p-tt"><div id="ttRoot"></div></section>
 <section class="page" id="p-nurse">
 <div class="card">
 <div class="nbar"><div class="big">👩‍⚕️</div><div style="flex:1;min-width:220px"><h2>Ứng dụng hỗ trợ điều dưỡng</h2><p>Mở ngay trong ứng dụng Khoa Mắt · cần kết nối Internet · <a id="nUrl" class="applink" href="https://tranthanhphucbvdkgr.github.io/Nursing_Support/" target="_blank" rel="noopener" title="Mở Nursing Support trong tab mới">👩‍⚕️ Nursing Support</a></p></div>
@@ -344,6 +346,7 @@ details>summary::-webkit-details-marker{display:none}details>summary:after{conte
 <li><b>🏥 Khám sức khỏe</b> (chọn loại khám): <b>🚗 Lái xe</b>: nhập thị lực, khúc xạ, thị trường, sắc giác… → tự đánh giá theo Nhóm 1/2/3 (TT 36/2024), tạo nội dung ghi giấy khám, lưu sổ.</li>
 <li><b>👷 Người dân – lao động</b>: theo Mẫu 01/02/03 (TT 25/2026), tự gợi ý phân loại I–V.</li>
 <li><b>🩺 Quy trình thủ thuật</b>: 14 quy trình gốc + thêm/sửa/nhập từ Word, Excel.</li>
+<li><b>💊 Tương tác thuốc</b>: kiểm tra thuốc – thuốc, thuốc – thực phẩm, thuốc – bệnh nền (lấy mã ICD từ tab Kiểm tra mã), theo tuổi/thai kỳ và lưu ý riêng cho thuốc nhỏ mắt; chạy offline. Khi có mạng, tự đối chiếu tờ HDSD của FDA Mỹ (openFDA). Nút Hỏi ChatGPT/Claude soạn sẵn câu hỏi kèm bằng chứng. Dữ liệu tham khảo, chưa qua thẩm định của Hội đồng Thuốc và Điều trị.</li>
 <li><b>👩‍⚕️ Hỗ trợ điều dưỡng</b>: mở Ứng dụng hỗ trợ điều dưỡng (bản trực tuyến) ngay trong ứng dụng, hoặc mở tab riêng.</li></ul></div>
 <div class="card box"><h3>📥 Cách tạo file Word để nhập quy trình</h3><ol style="margin:0 0 0 18px;padding:0">
 <li>Bấm <b>📄 Mẫu Word</b> ở tab Quy trình để tải file mẫu.</li>
@@ -367,9 +370,10 @@ details>summary::-webkit-details-marker{display:none}details>summary:after{conte
 </div>
 </section>
 
-<footer class="footer"><div>👁️ Ứng dụng hỗ trợ chẩn đoán, mã hóa bệnh tật và thực hành chuyên khoa mắt</div><div>Được tạo bởi Cử nhân Điều dưỡng: <span class="madeby">TRẦN THANH PHÚC</span></div><div class="socials"><a href="https://zalo.me/0946156601" target="_blank" rel="noopener noreferrer"><span class="social-icon zalo-icon">Zalo</span>Zalo Trần Thanh Phúc</a><a href="https://www.facebook.com/tranthanhphucbvdkgr" target="_blank" rel="noopener noreferrer"><span class="social-icon fb-icon">f</span>Facebook Trần Thanh Phúc</a></div><div style="margin-top:6px">Ứng dụng chạy cục bộ; không gửi dữ liệu ra Internet. Phiên bản 4.0 – 12/2026 (tiện ích trình duyệt).</div></footer></main>
+<footer class="footer"><div>👁️ Ứng dụng hỗ trợ chẩn đoán, mã hóa bệnh tật và thực hành chuyên khoa mắt</div><div>Được tạo bởi Cử nhân Điều dưỡng: <span class="madeby">TRẦN THANH PHÚC</span></div><div class="socials"><a href="https://zalo.me/0946156601" target="_blank" rel="noopener noreferrer"><span class="social-icon zalo-icon">Zalo</span>Zalo Trần Thanh Phúc</a><a href="https://www.facebook.com/tranthanhphucbvdkgr" target="_blank" rel="noopener noreferrer"><span class="social-icon fb-icon">f</span>Facebook Trần Thanh Phúc</a></div><div style="margin-top:6px">Ứng dụng chạy cục bộ; không gửi dữ liệu ra Internet. Phiên bản 4.1 – 12/2026 (tiện ích trình duyệt).</div></footer></main>
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="mc"><div class="mh"><h3 id="mTitle"></h3><button class="sm ghost" id="mClose" style="color:#fff;border-color:#ffffff66">✕ Đóng</button></div><div class="mb" id="mBody"></div><div class="mf" id="mFoot"></div></div></div>
 <script src="data.js"></script>
+<script src="tt.js"></script>
 <script src="app.js"></script>
 </body></html>
