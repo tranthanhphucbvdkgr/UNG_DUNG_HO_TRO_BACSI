@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Khoa Mắt – ICD-10 · Khám sức khỏe · Quy trình",
   "short_name": "Khoa Mắt",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Tra cứu ICD-10, kiểm tra mã BHYT, khám sức khỏe, quy trình thủ thuật – Khoa Mắt, TTYT Giồng Riềng. Tác giả: Trần Thanh Phúc.",
   "author": "Trần Thanh Phúc",
   "icons": {
