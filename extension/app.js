@@ -422,15 +422,28 @@ function wrkLive(){const Rn=vget('wRn'),Ln=vget('wLn'),Rc=vget('wRc'),Lc=vget('w
  if((Rn!==null&&Ln!==null&&Math.abs(Rn-Ln)>=0.3))al.push(['amber','👁️','Chênh lệch thị lực hai mắt ≥ 3/10 – kiểm tra lệch khúc xạ, nhược thị, bệnh lý một mắt.']);
  liveBox('wLive',[['Tổng thị lực 2 mắt – không kính',fsum(tn)],['Tổng thị lực 2 mắt – có kính',fsum(tc)],['Loại theo thị lực',f==='3'&&loai?'Loại '+ROMAN[loai]:'—']],al);mark(['wRn','wLn','wRc','wLc'],bad)}
 
+
+/* ====================== HỖ TRỢ ĐIỀU DƯỠNG ====================== */
+const NURSE_URL='https://tranthanhphucbvdkgr.github.io/Nursing_Support/';
+let nLoaded=false;
+function nurseLoad(force){const box=$('nBox');if(nLoaded&&!force)return;
+ if(!navigator.onLine){box.innerHTML='<div class="empty">📴 Máy đang mất kết nối Internet – Ứng dụng hỗ trợ điều dưỡng cần mạng để mở.<br><br><button class="primary" id="nRetry">↻ Thử lại</button></div>';$('nRetry').onclick=()=>nurseLoad(true);return}
+ nLoaded=true;box.innerHTML='<div class="empty" id="nWait">⏳ Đang mở Ứng dụng hỗ trợ điều dưỡng…</div>';
+ const f=document.createElement('iframe');f.className='nframe';f.id='nFrame';f.title='Ứng dụng hỗ trợ điều dưỡng';f.src=NURSE_URL;
+ f.allow='clipboard-read; clipboard-write; fullscreen; microphone; camera; geolocation; autoplay';f.setAttribute('allowfullscreen','');f.style.display='none';
+ const to=setTimeout(()=>{const w=$('nWait');if(w)w.innerHTML='⌛ Trang tải lâu hơn bình thường… Nếu khung vẫn trống, bấm <b>↗ Mở tab riêng</b>.'},12000);
+ f.onload=()=>{clearTimeout(to);const w=$('nWait');if(w)w.remove();f.style.display='block'};box.append(f)}
+
 /* ====================== CHUNG ====================== */
 function showKs(k){document.querySelectorAll('.kscard').forEach(c=>c.classList.toggle('on',c.dataset.ks===k));['drv','wrk','va'].forEach(x=>$('ks-'+x).style.display=x===k?'':'none');try{localStorage.setItem('km_ks',k)}catch(e){}}
-function showPage(p){if(p==='drv'||p==='wrk'){showKs(p);p='ks'}document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));try{sessionStorage.setItem('km_tab',p)}catch(e){}}
+function showPage(p){if(p==='nurse')setTimeout(()=>nurseLoad(),0);if(p==='drv'||p==='wrk'){showKs(p);p='ks'}document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));try{sessionStorage.setItem('km_tab',p)}catch(e){}}
 function refreshAll(){renderProcList();renderLogs();renderStore()}
 document.addEventListener('copy',e=>{const sel=window.getSelection();if(!sel||sel.isCollapsed)return;const pd=$('pDetail');if(!pd||!pd.contains(sel.anchorNode))return;
  const lis=[...pd.querySelectorAll('.steps li')].filter(li=>sel.containsNode(li,true));let t;
  if(lis.length>1){const p=getProcs().find(x=>x.id===curProc);t=lis.map(li=>{const i=+li.dataset.i;return '- '+eyeTxt(p.steps[i])}).join('\n')}else t=sel.toString().replace(/📋/g,'').trim();
  e.clipboardData.setData('text/plain',t);e.preventDefault();toast('📋 Đã sao chép '+(lis.length>1?lis.length+' bước':'đoạn đã chọn'))});
-function init(){fillVA();if(EMBED)document.body.classList.add('embedded');
+function initNurse(){$('nOpen').onclick=()=>window.open(NURSE_URL,'_blank','noopener');$('nReload').onclick=()=>nurseLoad(true);$('nCopy').onclick=()=>copyText(NURSE_URL);$('nFull').onclick=()=>{const f=$('nFrame');if(!f){nurseLoad(true);return}(f.requestFullscreen?f.requestFullscreen():Promise.reject()).catch(()=>window.open(NURSE_URL,'_blank','noopener'))};window.addEventListener('online',()=>{if(!nLoaded&&$('p-nurse').classList.contains('on'))nurseLoad(true)})}
+function init(){initNurse();fillVA();if(EMBED)document.body.classList.add('embedded');
  ['dRn','dLn','dRc','dLc'].forEach(i=>$(i).addEventListener('change',drvLive));['dBn','dBc'].forEach(i=>$(i).addEventListener('change',()=>{$(i).dataset.manual=$(i).value===''?'':'1';$(i).classList.remove('vaauto');drvLive()}));['dCls','dOne'].forEach(i=>$(i).addEventListener('change',drvLive));
  ['wRn','wLn','wRc','wLc','wForm'].forEach(i=>$(i).addEventListener('change',wrkLive));fillFilters();onCh();
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showPage(t.dataset.p));

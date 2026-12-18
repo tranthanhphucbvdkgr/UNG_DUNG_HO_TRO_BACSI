@@ -1,6 +1,6 @@
 # 👁️ Ứng dụng hỗ trợ bác sĩ – Khoa Mắt, TTYT Giồng Riềng
 
-Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tra cứu ICD-10**, **kiểm tra mã BHYT**, **khám sức khỏe** (lái xe – người dân, người lao động) và **quy trình thủ thuật**.
+Bộ công cụ chuyên khoa mắt chạy hoàn toàn trên trình duyệt: **tra cứu ICD-10**, **kiểm tra mã BHYT**, **khám sức khỏe** (lái xe – người dân, người lao động), **quy trình thủ thuật** và tab **Hỗ trợ điều dưỡng** (mở [Ứng dụng hỗ trợ điều dưỡng](https://tranthanhphucbvdkgr.github.io/Nursing_Support/) ngay trong ứng dụng).
 
 ## 🌐 Dùng trực tuyến
 - Trang chủ: https://tranthanhphucbvdkgr.github.io/UNG_DUNG_HO_TRO_BACSI/
